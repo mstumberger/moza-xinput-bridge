@@ -28,7 +28,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (contains(github.event.pull_request.labels.*.name, 'build') &&
        (github.event.action != 'labeled' || github.event.label.name == 'build'))
-    runs-on: windows-latest
+    runs-on: [self-hosted, Windows, windows-build]
     steps:
       - uses: actions/checkout@v7
 
